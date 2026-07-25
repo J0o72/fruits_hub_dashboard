@@ -1,0 +1,91 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:fruit_dashboard/core/widgets/app_text_button.dart';
+import 'package:fruit_dashboard/core/widgets/app_text_form_field.dart';
+import 'package:fruit_dashboard/features/add_product_screen/ui/widgets/is_featured_product.dart';
+import 'package:fruit_dashboard/features/add_product_screen/ui/widgets/product_image.dart';
+
+class AddProductScreenBody extends StatefulWidget {
+  const AddProductScreenBody({super.key});
+
+  @override
+  State<AddProductScreenBody> createState() => _AddProductScreenBodyState();
+}
+
+class _AddProductScreenBodyState extends State<AddProductScreenBody> {
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  AutovalidateMode autovalidateMode = AutovalidateMode.disabled;
+
+  late String name, code, description;
+  late num price, expirationMonths, numberOfCalories, unitAmount;
+  File? image;
+  bool isFeatured = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      child: SingleChildScrollView(
+        child: Form(
+          key: _formKey,
+          autovalidateMode: autovalidateMode,
+          child: Column(
+            children: [
+              AppTextFormField(hintText: 'Product Name'),
+              SizedBox(height: 16),
+              AppTextFormField(hintText: 'Product Code'),
+              SizedBox(height: 16),
+              AppTextFormField(hintText: 'Product Price'),
+              SizedBox(height: 16),
+              AppTextFormField(hintText: 'Product Describtion', maxLines: 5),
+              SizedBox(height: 16),
+              ProductImage(
+                onFileChanged: (img) {
+                  image = img;
+                },
+              ),
+              SizedBox(height: 16),
+              IsFeaturedProduct(
+                onChanged: (value) {
+                  isFeatured = value;
+                },
+              ),
+              SizedBox(height: 16),
+
+              AppTextButton(
+                onPressed: () {
+                  validateThenAddProduct(context);
+                },
+                text: 'Add Product',
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void validateThenAddProduct(BuildContext context) {
+    if (image != null) {
+      if (_formKey.currentState!.validate()) {
+        _formKey.currentState!.save();
+
+        // code to add product into storage
+      } else {
+        autovalidateMode = AutovalidateMode.always;
+        setState(() {});
+        showMessageError(context, 'Please complete the form');
+      }
+    } else {
+      showMessageError(context, 'Please select an image');
+      setState(() {});
+    }
+  }
+
+  void showMessageError(BuildContext context, String message) {
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
+  }
+}
