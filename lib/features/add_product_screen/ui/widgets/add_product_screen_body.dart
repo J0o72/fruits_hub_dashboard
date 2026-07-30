@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:fruit_dashboard/core/widgets/app_text_button.dart';
 import 'package:fruit_dashboard/core/widgets/app_text_form_field.dart';
+import 'package:fruit_dashboard/features/add_product_screen/domain/entities/product_entity.dart';
 import 'package:fruit_dashboard/features/add_product_screen/ui/widgets/is_featured_product.dart';
 import 'package:fruit_dashboard/features/add_product_screen/ui/widgets/product_image.dart';
 
@@ -72,6 +73,14 @@ class _AddProductScreenBodyState extends State<AddProductScreenBody> {
         _formKey.currentState!.save();
 
         // code to add product into storage
+        ProductEntity productEntity = ProductEntity(
+          name: name,
+          code: code,
+          description: description,
+          image: image!,
+          isFeatured: isFeatured,
+          price: price,
+        );
       } else {
         autovalidateMode = AutovalidateMode.always;
         setState(() {});
