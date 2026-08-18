@@ -1,9 +1,11 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fruit_dashboard/core/widgets/app_text_button.dart';
 import 'package:fruit_dashboard/core/widgets/app_text_form_field.dart';
 import 'package:fruit_dashboard/features/add_product_screen/domain/entities/product_entity.dart';
+import 'package:fruit_dashboard/features/add_product_screen/logic/add_product_cubit.dart';
 import 'package:fruit_dashboard/features/add_product_screen/ui/widgets/is_featured_product.dart';
 import 'package:fruit_dashboard/features/add_product_screen/ui/widgets/product_image.dart';
 
@@ -81,6 +83,8 @@ class _AddProductScreenBodyState extends State<AddProductScreenBody> {
           isFeatured: isFeatured,
           price: price,
         );
+
+        context.read<AddProductCubit>().addProduct(productEntity);
       } else {
         autovalidateMode = AutovalidateMode.always;
         setState(() {});
