@@ -2,10 +2,14 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fruit_dashboard/core/theme/text_styles.dart';
 import 'package:fruit_dashboard/core/widgets/app_text_button.dart';
 import 'package:fruit_dashboard/core/widgets/app_text_form_field.dart';
 import 'package:fruit_dashboard/features/add_product_screen/domain/entities/product_entity.dart';
 import 'package:fruit_dashboard/features/add_product_screen/logic/add_product_cubit.dart';
+import 'package:fruit_dashboard/features/add_product_screen/logic/add_product_state.dart';
+import 'package:fruit_dashboard/features/add_product_screen/ui/widgets/add_product_bloc_listener.dart';
+import 'package:fruit_dashboard/features/add_product_screen/ui/widgets/button_loading_widget.dart';
 import 'package:fruit_dashboard/features/add_product_screen/ui/widgets/is_featured_product.dart';
 import 'package:fruit_dashboard/features/add_product_screen/ui/widgets/product_image.dart';
 
@@ -60,8 +64,13 @@ class _AddProductScreenBodyState extends State<AddProductScreenBody> {
                 onPressed: () {
                   validateThenAddProduct(context);
                 },
-                text: 'Add Product',
+                widget:
+                    context.watch<AddProductCubit>().state is AddProductLoading
+                    ? ButtonLoading()
+                    : Text('Add Product', style: TextStyles.font16WhiteBold),
               ),
+
+              AddProductBlocListener(),
             ],
           ),
         ),
