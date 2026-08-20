@@ -17,7 +17,7 @@ class _IsFeaturedProductState extends State<IsFeaturedProduct> {
     return Row(
       children: [
         CustomCheckBox(
-          isFeaturedProduct: isFeaturedProduct,
+          isChecked: isFeaturedProduct,
           onChecked: (bool value) {
             isFeaturedProduct = value;
             widget.onChanged(value);

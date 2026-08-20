@@ -17,6 +17,7 @@ class AppTextFormField extends StatelessWidget {
     this.backgroundColor,
     this.controller,
     this.maxLines,
+    this.onSaved,
   });
 
   final bool? isObscureText;
@@ -29,10 +30,12 @@ class AppTextFormField extends StatelessWidget {
   final Color? backgroundColor;
   final TextEditingController? controller;
   final int? maxLines;
+  final Function(dynamic)? onSaved;
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      onSaved: onSaved,
       controller: controller,
       validator: (value) {
         if (value == null || value.isEmpty) {

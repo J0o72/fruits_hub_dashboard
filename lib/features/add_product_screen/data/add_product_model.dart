@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:fruit_dashboard/features/add_product_screen/data/review_model.dart';
 import 'package:fruit_dashboard/features/add_product_screen/domain/entities/product_entity.dart';
 
 class ProductModel {
@@ -10,6 +11,13 @@ class ProductModel {
   final File image;
   final bool isFeatured;
   String? imageUrl;
+  final int expirationMonths;
+  final bool isOrangic;
+  final int numberOfColories;
+  final int unitAmount;
+  final num avgRating = 0;
+  final num ratingCount = 0;
+  final List<ReviewModel> reviews;
 
   ProductModel({
     required this.name,
@@ -19,6 +27,11 @@ class ProductModel {
     this.imageUrl,
     required this.isFeatured,
     required this.price,
+    required this.expirationMonths,
+    required this.numberOfColories,
+    required this.unitAmount,
+    required this.isOrangic,
+    required this.reviews,
   });
 
   factory ProductModel.fromEntity(ProductEntity productEntity) {
@@ -29,6 +42,14 @@ class ProductModel {
       image: productEntity.image,
       isFeatured: productEntity.isFeatured,
       price: productEntity.price,
+      imageUrl: productEntity.imageUrl,
+      expirationMonths: productEntity.expirationMonths,
+      numberOfColories: productEntity.numberOfColories,
+      unitAmount: productEntity.unitAmount,
+      isOrangic: productEntity.isOrangic,
+      reviews: productEntity.reviews
+          .map((e) => ReviewModel.fromEntity(e))
+          .toList(),
     );
   }
 
@@ -40,6 +61,11 @@ class ProductModel {
       'price': price,
       'isFeatured': isFeatured,
       'imageUrl': imageUrl,
+      'expirationMonths': expirationMonths,
+      'numberOfColories': numberOfColories,
+      'unitAmount': unitAmount,
+      'isOrangic': isOrangic,
+      'reviews': reviews.map((e) => e.toJson()).toList(),
     };
   }
 }
