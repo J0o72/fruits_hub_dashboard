@@ -18,6 +18,7 @@ class ProductModel {
   final num avgRating = 0;
   final num ratingCount = 0;
   final List<ReviewModel> reviews;
+  final int sellingCount;
 
   ProductModel({
     required this.name,
@@ -32,6 +33,7 @@ class ProductModel {
     required this.unitAmount,
     required this.isOrangic,
     required this.reviews,
+    this.sellingCount = 0,
   });
 
   factory ProductModel.fromEntity(ProductEntity productEntity) {
@@ -66,6 +68,7 @@ class ProductModel {
       'unitAmount': unitAmount,
       'isOrangic': isOrangic,
       'reviews': reviews.map((e) => e.toJson()).toList(),
+      'sellingCount': sellingCount,
     };
   }
 }
