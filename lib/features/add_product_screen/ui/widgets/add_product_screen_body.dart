@@ -59,7 +59,7 @@ class _AddProductScreenBodyState extends State<AddProductScreenBody> {
               AppTextFormField(
                 hintText: 'Product Price',
                 onSaved: (value) {
-                  price = value;
+                  price = num.parse(value);
                 },
               ),
               SizedBox(height: 16),
@@ -74,21 +74,21 @@ class _AddProductScreenBodyState extends State<AddProductScreenBody> {
               AppTextFormField(
                 hintText: 'Expiration Months',
                 onSaved: (value) {
-                  expirationMonths = value!;
+                  expirationMonths = num.parse(value);
                 },
               ),
               SizedBox(height: 16),
               AppTextFormField(
                 hintText: 'Numbers Of Colories',
                 onSaved: (value) {
-                  numberOfCalories = value!;
+                  numberOfCalories = num.parse(value);
                 },
               ),
               SizedBox(height: 16),
               AppTextFormField(
                 hintText: 'Unit Amount Per Colories',
                 onSaved: (value) {
-                  unitAmount = value!;
+                  unitAmount = num.parse(value);
                 },
               ),
               SizedBox(height: 16),

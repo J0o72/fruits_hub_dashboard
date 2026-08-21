@@ -12,10 +12,10 @@ class ImageRepoImpl implements ImageRepo {
   @override
   Future<Either<Failure, String>> uploadImage(File image) async {
     try {
-      String url = await storageService.uploadFile(image, 'images');
+      String url = await storageService.uploadFile(image, 'fruits_images');
       return Right(url);
     } catch (e) {
-      return Left(ServerFailure('Failed To Upload Image'));
+      return Left(ServerFailure('$e'));
     }
   }
 }

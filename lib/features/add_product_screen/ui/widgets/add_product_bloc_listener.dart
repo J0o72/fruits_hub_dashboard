@@ -16,9 +16,9 @@ class AddProductBlocListener extends StatelessWidget {
           current is AddProductSucceess || current is AddProductFailure,
       listener: (context, state) {
         if (state is AddProductSucceess) {
-          log('Login Success');
+          buildBar(context, 'add product success');
         } else if (state is AddProductFailure) {
-          showErrorDialog(context, state);
+          buildBar(context, state.errMessage);
         }
       },
       child: const SizedBox.shrink(),
